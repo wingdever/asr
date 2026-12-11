@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音频文本库</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://unpkg.com/wavesurfer.js@7"></script>
+</head>
+<body>
+<header>
+  <h1>音频文本库</h1>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="搜索文本 / 路径">
+    <input id="filter-label" type="text" placeholder="label，如 0">
+    <input id="filter-session" type="text" placeholder="session，如 s1">
+    <label><input id="filter-unlabeled" type="checkbox"> 只看未标注</label>
+    <button id="reload">刷新</button>
+    <button id="scan">扫描入库</button>
+    <button id="open-record" class="primary">录制</button>
+  </div>
+  <div id="stats"></div>
+</header>
+
+<main>
+  <aside id="list"></aside>
+  <section id="detail">
+    <div id="detail-empty">从左侧选择一条音频</div>
+    <div id="detail-body" hidden>
+      <div id="meta"></div>
+      <div class="path-row">
+        <label>路径：</label>
+        <input id="path-input" type="text">
+        <button id="path-save">移动</button>
+        <span id="path-status"></span>
+      </div>
+      <div id="waveform"></div>
+      <audio id="player" controls></audio>
+      <textarea id="text" rows="3" placeholder="对应文本"></textarea>
+      <div class="actions">
+        <button id="save">保存 (Ctrl+S)</button>
+        <button id="prev">上一条 (←)</button>
+        <button id="next">下一条 (→)</button>
+        <span id="status"></span>
+      </div>
+      <details>
+        <summary>历史修改</summary>
+        <ul id="history"></ul>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- 录制对话框 -->
+<div id="record-modal" class="modal" hidden>
+  <div class="modal-content">
+    <h2>录制音频</h2>
+    <div class="form-row">
+      <label>label</label>
+      <input id="rec-label" type="text" value="0" list="label-suggest">
+      <datalist id="label-suggest"></datalist>
+    </div>
+    <div class="form-row">
+      <label>session</label>
+      <input id="rec-session" type="text" value="s2" list="session-suggest">
+      <datalist id="session-suggest"></datalist>
+    </div>
+    <div class="form-row">
+      <label>文件名</label>
+      <input id="rec-filename" type="text" placeholder="留空自动编号">
+    </div>
+    <div class="form-row">
+      <label>文本</label>
+      <input id="rec-text" type="text" placeholder="留空按 label 自动填">
+    </div>
+    <div class="form-row">
+      <label>时长(秒)</label>
+      <input id="rec-duration" type="number" value="1.2" step="0.1" min="0.3" max="10">
+    </div>
+    <div class="form-row">
+      <label><input id="rec-overwrite" type="checkbox"> 覆盖同名文件</label>
+    </div>
+
+    <div class="rec-status" id="rec-status">未开始</div>
+
+    <div class="rec-controls">
+      <button id="rec-start">开始录制</button>
+      <button id="rec-stop" disabled>停止</button>
+      <button id="rec-play" disabled>试听</button>
+      <button id="rec-save" class="primary" disabled>保存</button>
+      <button id="rec-save-next" class="primary" disabled>保存并录制下一条</button>
+      <button id="rec-close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
